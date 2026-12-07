@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+{% block title %}Calendario semanal{% endblock %}
+{% block content %}
+<div class="page-heading"><div><span class="eyebrow">VISUALIZACIÓN SEMANAL</span><h1>Calendario de citas</h1><p class="muted">Del {{ days[0].strftime('%d/%m/%Y') }} al {{ days[-1].strftime('%d/%m/%Y') }}</p></div><div class="actions"><a class="btn btn-secondary" href="{{ url_for('calendar',fecha=previous) }}">← Semana anterior</a><a class="btn btn-secondary" href="{{ url_for('calendar',fecha=following) }}">Siguiente semana →</a></div></div>
+<form class="filters simple-filters" method="get"><label for="fecha">Ir a la semana de:</label><input class="control" id="fecha" name="fecha" type="date" value="{{ selected.isoformat() }}"><button class="btn btn-secondary" type="submit">Ir</button></form>
+<div class="calendar-grid">{% for d in days %}<section class="calendar-day {% if d.isoformat()==today %}calendar-today{% endif %}"><div class="cal-day-head"><span>{{ weekday_names[d.weekday()] }}</span><strong>{{ d.strftime('%d/%m') }}</strong></div><div class="cal-appointments">{% for a in grouped[d.isoformat()] %}<div class="cal-event {{ a['status'] }}"><strong>{{ a['start_at'][11:16] }} – {{ a['end_at'][11:16] }}</strong><span>{{ a['patient_name'] }}</span><small>{{ a['doctor_name'] }}</small></div>{% else %}<p class="cal-empty">Sin citas</p>{% endfor %}</div></section>{% endfor %}</div>
+{% endblock %}

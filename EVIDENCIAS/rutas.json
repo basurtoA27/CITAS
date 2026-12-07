@@ -1,0 +1,233 @@
+[
+  {
+    "metodos": "GET",
+    "ruta": "/",
+    "funcion": "dashboard",
+    "roles": "Sesión autenticada",
+    "validaciones": "Conteos persistidos; alcance médico propio"
+  },
+  {
+    "metodos": "GET",
+    "ruta": "/auditoria",
+    "funcion": "audit_log",
+    "roles": "admin",
+    "validaciones": "Solo lectura; orden ID descendente; paginación 50"
+  },
+  {
+    "metodos": "POST",
+    "ruta": "/ausencias/<int:identificador>/cancelar",
+    "funcion": "cancel_block",
+    "roles": "admin",
+    "validaciones": "Registro existente; cancelar sin eliminar historial"
+  },
+  {
+    "metodos": "GET",
+    "ruta": "/calendario",
+    "funcion": "calendar",
+    "roles": "admin, recepcion, medico",
+    "validaciones": "Semana válida (años 1900–9998); alcance médico propio; excluye canceladas"
+  },
+  {
+    "metodos": "GET",
+    "ruta": "/citas",
+    "funcion": "appointments",
+    "roles": "admin, recepcion, medico",
+    "validaciones": "Fecha/estado/médico/paciente; paginación 50; médico solo propios"
+  },
+  {
+    "metodos": "GET, POST",
+    "ruta": "/citas/<int:identificador>/editar",
+    "funcion": "appointment_form",
+    "roles": "admin, recepcion",
+    "validaciones": "Paciente/médico activos; fecha no pasada; 15–120 min múltiplo de 5; horario; sin bloqueo/cruce; reprogramación sin turno"
+  },
+  {
+    "metodos": "POST",
+    "ruta": "/citas/<int:identificador>/estado",
+    "funcion": "appointment_status",
+    "roles": "admin, recepcion, medico",
+    "validaciones": "Cita existente; alcance médico propio; transición y rol permitidos; turno antes de atención"
+  },
+  {
+    "metodos": "POST",
+    "ruta": "/citas/<int:identificador>/turno",
+    "funcion": "issue_turn",
+    "roles": "admin, recepcion",
+    "validaciones": "Cita de hoy programada/confirmada; sin turno previo; consecutivo transaccional"
+  },
+  {
+    "metodos": "GET, POST",
+    "ruta": "/citas/nueva",
+    "funcion": "appointment_form",
+    "roles": "admin, recepcion",
+    "validaciones": "Paciente/médico activos; fecha no pasada; 15–120 min múltiplo de 5; horario; sin bloqueo/cruce; reprogramación sin turno"
+  },
+  {
+    "metodos": "POST",
+    "ruta": "/demo/cargar",
+    "funcion": "load_demo",
+    "roles": "admin",
+    "validaciones": "Sin médicos y sin documentos reservados; transacción; no sobrescribe registros"
+  },
+  {
+    "metodos": "GET",
+    "ruta": "/health",
+    "funcion": "health",
+    "roles": "Público",
+    "validaciones": "Estado del servicio local"
+  },
+  {
+    "metodos": "POST",
+    "ruta": "/horarios/<int:identificador>/borrar",
+    "funcion": "delete_schedule",
+    "roles": "admin",
+    "validaciones": "Existe bloque; no dejar citas activas futuras sin cobertura"
+  },
+  {
+    "metodos": "GET, POST",
+    "ruta": "/login",
+    "funcion": "login",
+    "roles": "Público",
+    "validaciones": "Usuario activo, hash válido, CSRF; rotación de sesión/token"
+  },
+  {
+    "metodos": "POST",
+    "ruta": "/logout",
+    "funcion": "logout",
+    "roles": "Sesión autenticada",
+    "validaciones": "CSRF; registrar salida; vaciar sesión"
+  },
+  {
+    "metodos": "GET",
+    "ruta": "/medicos",
+    "funcion": "doctors",
+    "roles": "admin, recepcion",
+    "validaciones": "Estado del servicio local"
+  },
+  {
+    "metodos": "GET, POST",
+    "ruta": "/medicos/<int:identificador>/ausencias",
+    "funcion": "doctor_blocks",
+    "roles": "admin",
+    "validaciones": "Médico activo; fecha/intervalo válidos; motivo ≤120; no cruzar citas o bloqueos activos"
+  },
+  {
+    "metodos": "GET, POST",
+    "ruta": "/medicos/<int:identificador>/editar",
+    "funcion": "doctor_form",
+    "roles": "admin",
+    "validaciones": "Nombre/especialidad 3–100; registro ≤40"
+  },
+  {
+    "metodos": "POST",
+    "ruta": "/medicos/<int:identificador>/estado",
+    "funcion": "doctor_active",
+    "roles": "admin",
+    "validaciones": "No desactivar con citas activas; acceso médico inactivo se rechaza"
+  },
+  {
+    "metodos": "GET, POST",
+    "ruta": "/medicos/<int:identificador>/horarios",
+    "funcion": "schedules",
+    "roles": "admin",
+    "validaciones": "Día 0–6; horas válidas inicio<fin; sin solapamiento"
+  },
+  {
+    "metodos": "GET, POST",
+    "ruta": "/medicos/nuevo",
+    "funcion": "doctor_form",
+    "roles": "admin",
+    "validaciones": "Nombre/especialidad 3–100; registro ≤40"
+  },
+  {
+    "metodos": "GET",
+    "ruta": "/pacientes",
+    "funcion": "patients",
+    "roles": "admin, recepcion",
+    "validaciones": "Búsqueda nombre/documento ≤80; paginación 50"
+  },
+  {
+    "metodos": "GET, POST",
+    "ruta": "/pacientes/<int:identificador>/editar",
+    "funcion": "patient_form",
+    "roles": "admin, recepcion",
+    "validaciones": "Nombre 3–100; documento 4–25 único; teléfono ≤25; email ≤100 y formato"
+  },
+  {
+    "metodos": "POST",
+    "ruta": "/pacientes/<int:identificador>/estado",
+    "funcion": "patient_active",
+    "roles": "admin, recepcion",
+    "validaciones": "No desactivar con citas activas; conservar historial"
+  },
+  {
+    "metodos": "GET, POST",
+    "ruta": "/pacientes/nuevo",
+    "funcion": "patient_form",
+    "roles": "admin, recepcion",
+    "validaciones": "Nombre 3–100; documento 4–25 único; teléfono ≤25; email ≤100 y formato"
+  },
+  {
+    "metodos": "GET, POST",
+    "ruta": "/perfil",
+    "funcion": "profile",
+    "roles": "Sesión autenticada",
+    "validaciones": "Clave actual, confirmación, 10–128 caracteres, mayúscula/minúscula/número; diferente de anterior"
+  },
+  {
+    "metodos": "GET",
+    "ruta": "/reportes",
+    "funcion": "reports",
+    "roles": "admin, recepcion, medico",
+    "validaciones": "Rango canónico ISO, orden válido, máximo 366 días; médico solo propios"
+  },
+  {
+    "metodos": "GET",
+    "ruta": "/reportes/exportar.csv",
+    "funcion": "report_csv",
+    "roles": "admin, recepcion, medico",
+    "validaciones": "Mismas reglas de reportes; CSV UTF-8 BOM; prefijo seguro en fórmulas"
+  },
+  {
+    "metodos": "GET",
+    "ruta": "/static/<path:filename>",
+    "funcion": "static",
+    "roles": "Público",
+    "validaciones": "Recurso estático local"
+  },
+  {
+    "metodos": "GET",
+    "ruta": "/turnos",
+    "funcion": "turns",
+    "roles": "admin, recepcion, medico",
+    "validaciones": "Fecha ISO o hoy; médico solo propios"
+  },
+  {
+    "metodos": "GET, POST",
+    "ruta": "/usuarios",
+    "funcion": "users",
+    "roles": "admin",
+    "validaciones": "Usuario único ASCII 3–40; nombre 3–100; rol válido; médico activo si corresponde; clave válida"
+  },
+  {
+    "metodos": "GET, POST",
+    "ruta": "/usuarios/<int:identificador>/editar",
+    "funcion": "user_edit",
+    "roles": "admin",
+    "validaciones": "Usuario único; nombre/rol/vínculo válidos; conservar administrador activo; invalidar otras sesiones"
+  },
+  {
+    "metodos": "POST",
+    "ruta": "/usuarios/<int:identificador>/estado",
+    "funcion": "user_active",
+    "roles": "admin",
+    "validaciones": "No desactivar propia cuenta; conservar administrador activo; invalidar sesiones"
+  },
+  {
+    "metodos": "GET, POST",
+    "ruta": "/usuarios/<int:identificador>/restablecer",
+    "funcion": "user_reset",
+    "roles": "admin",
+    "validaciones": "Administrador reautenticado; cuenta ajena; clave temporal válida/confirmada; cambio forzado e invalidación de sesiones"
+  }
+]

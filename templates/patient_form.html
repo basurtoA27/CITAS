@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block title %}{{ 'Editar paciente' if item else 'Nuevo paciente' }}{% endblock %}
+{% block content %}
+<div class="page-heading"><div><span class="eyebrow">PACIENTES / FORMULARIO</span><h1>{{ 'Editar paciente' if item else 'Nuevo paciente' }}</h1><p class="muted">Complete los datos administrativos obligatorios.</p></div><a class="btn btn-secondary" href="{{ url_for('patients') }}">← Volver</a></div>
+<section class="panel form-panel"><form method="post" class="form-grid"><input type="hidden" name="_csrf" value="{{ csrf }}">
+<div class="field field-full"><label for="name">Nombres y apellidos *</label><input class="control" id="name" name="name" value="{{ item['name'] if item else '' }}" maxlength="100" minlength="3" required></div>
+<div class="field"><label for="document">Documento de identificación *</label><input class="control" id="document" name="document" value="{{ item['document'] if item else '' }}" minlength="4" maxlength="25" required><small>Debe ser único dentro del sistema.</small></div>
+<div class="field"><label for="phone">Teléfono</label><input class="control" id="phone" name="phone" value="{{ item['phone'] if item else '' }}" maxlength="25"></div>
+<div class="field field-full"><label for="email">Correo electrónico (opcional)</label><input class="control" id="email" name="email" type="email" value="{{ item['email'] if item else '' }}" maxlength="100"></div>
+<div class="form-actions"><a class="btn btn-secondary" href="{{ url_for('patients') }}">Cancelar</a><button type="submit" class="btn btn-primary">Guardar paciente</button></div></form></section>
+{% endblock %}

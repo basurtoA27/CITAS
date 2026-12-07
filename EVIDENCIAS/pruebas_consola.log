@@ -1,0 +1,107 @@
+{
+  "fecha_ecuador": "2026-11-18T19:22:44",
+  "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+  "sistema": "Windows-11-10.0.26300-SP0",
+  "sqlite": "3.53.1",
+  "dependencias": {
+    "Flask": "3.1.3",
+    "Werkzeug": "3.1.9",
+    "Jinja2": "3.1.6",
+    "click": "8.5.1",
+    "blinker": "1.9.0",
+    "itsdangerous": "2.2.0",
+    "MarkupSafe": "3.0.4"
+  }
+}
+
+COMANDO: python -m unittest discover -s tests -v
+test_ausencia_completa_y_parcial (test_cierre.TestCierre.test_ausencia_completa_y_parcial) ... ok
+test_ausencias_entrada_invalida (test_cierre.TestCierre.test_ausencias_entrada_invalida) ... ok
+test_backup_no_incluye_cambios_sin_confirmar (test_cierre.TestCierre.test_backup_no_incluye_cambios_sin_confirmar) ... ok
+test_ciclo_citas_http (test_cierre.TestCierre.test_ciclo_citas_http) ... ok
+test_concurrencia_dos_solicitudes_http (test_cierre.TestCierre.test_concurrencia_dos_solicitudes_http) ... ok
+test_cookie_y_sesion_desactivada (test_cierre.TestCierre.test_cookie_y_sesion_desactivada) ... ok
+test_crud_medico_y_horarios (test_cierre.TestCierre.test_crud_medico_y_horarios) ... ok
+test_crud_paciente_y_duplicado (test_cierre.TestCierre.test_crud_paciente_y_duplicado) ... ok
+test_csv_totales_unicode_formulas_y_filtros (test_cierre.TestCierre.test_csv_totales_unicode_formulas_y_filtros) ... ok
+test_demo_documentos_reservados_no_modifica_datos (test_cierre.TestCierre.test_demo_documentos_reservados_no_modifica_datos) ... ok
+test_desactivacion_con_citas_conserva_historial (test_cierre.TestCierre.test_desactivacion_con_citas_conserva_historial) ... ok
+test_fechas_extremas_calendario_sin_error_interno (test_cierre.TestCierre.test_fechas_extremas_calendario_sin_error_interno) ... ok
+test_hora_ecuador_con_fecha_utc_diferente (test_cierre.TestCierre.test_hora_ecuador_con_fecha_utc_diferente) ... ok
+test_medico_solo_agenda_propia_y_no_scope_nulo (test_cierre.TestCierre.test_medico_solo_agenda_propia_y_no_scope_nulo) ... ok
+test_migracion_desde_esquema_anterior (test_cierre.TestCierre.test_migracion_desde_esquema_anterior) ... ok
+test_migracion_idempotente_no_pierde_datos (test_cierre.TestCierre.test_migracion_idempotente_no_pierde_datos) ... ok
+test_no_elimina_horario_con_citas_activas (test_cierre.TestCierre.test_no_elimina_horario_con_citas_activas) ... ok
+test_paginacion_pacientes_y_citas (test_cierre.TestCierre.test_paginacion_pacientes_y_citas) ... ok
+test_permisos_navegacion_y_solicitudes_directas (test_cierre.TestCierre.test_permisos_navegacion_y_solicitudes_directas) ... ok
+test_reset_supervisado_e_invalida_sesion (test_cierre.TestCierre.test_reset_supervisado_e_invalida_sesion) ... ok
+test_respaldo_restauracion_ficticia (test_cierre.TestCierre.test_respaldo_restauracion_ficticia) ... ok
+test_sesion_csrf_y_logout (test_cierre.TestCierre.test_sesion_csrf_y_logout) ... ok
+test_sesion_expira_tras_inactividad (test_cierre.TestCierre.test_sesion_expira_tras_inactividad) ... ok
+test_turnos_diarios_estados_y_no_asistencia (test_cierre.TestCierre.test_turnos_diarios_estados_y_no_asistencia) ... ok
+test_usuarios_edicion_duplicados_y_ultimo_admin (test_cierre.TestCierre.test_usuarios_edicion_duplicados_y_ultimo_admin) ... ok
+test_validacion_backend_no_guarda_entradas_invalidas (test_cierre.TestCierre.test_validacion_backend_no_guarda_entradas_invalidas) ... ok
+test_assets_locales (test_plantillas.TestTemplates.test_assets_locales) ... ok
+test_sintaxis_jinja_de_todas_las_paginas (test_plantillas.TestTemplates.test_sintaxis_jinja_de_todas_las_paginas) ... ok
+test_cancelacion_libera_horario (test_reglas.TestReglas.test_cancelacion_libera_horario) ... ok
+test_circuito_turno_completado (test_reglas.TestReglas.test_circuito_turno_completado) ... ok
+test_conflicto_no_debe_aparecer_entre_medicos (test_reglas.TestReglas.test_conflicto_no_debe_aparecer_entre_medicos) ... ok
+test_esquema_y_claves_foraneas (test_reglas.TestReglas.test_esquema_y_claves_foraneas) ... ok
+test_no_inicia_sin_turno (test_reglas.TestReglas.test_no_inicia_sin_turno) ... ok
+test_no_reprograma_cita_con_turno (test_reglas.TestReglas.test_no_reprograma_cita_con_turno) ... ok
+test_no_se_puede_generar_turno_en_otro_dia (test_reglas.TestReglas.test_no_se_puede_generar_turno_en_otro_dia) ... ok
+test_permite_citas_contiguas (test_reglas.TestReglas.test_permite_citas_contiguas) ... ok
+test_rechaza_cita_pasada (test_reglas.TestReglas.test_rechaza_cita_pasada) ... ok
+test_rechaza_duracion_invalida (test_reglas.TestReglas.test_rechaza_duracion_invalida) ... ok
+test_rechaza_horario_no_disponible (test_reglas.TestReglas.test_rechaza_horario_no_disponible) ... ok
+test_rechaza_superposicion (test_reglas.TestReglas.test_rechaza_superposicion) ... ok
+test_registrar_cita_correcta (test_reglas.TestReglas.test_registrar_cita_correcta) ... ok
+test_reprogramar_ignorando_la_misma_cita (test_reglas.TestReglas.test_reprogramar_ignorando_la_misma_cita) ... ok
+test_rol_medico_no_confirma (test_reglas.TestReglas.test_rol_medico_no_confirma) ... ok
+test_turno_unico_y_secuencial (test_reglas.TestReglas.test_turno_unico_y_secuencial) ... ok
+test_bloquear_recepcion_con_un_solo_administrador (test_web_flask.TestWebFlask.test_bloquear_recepcion_con_un_solo_administrador) ... ok
+test_csrf_necesario (test_web_flask.TestWebFlask.test_csrf_necesario) ... ok
+test_demo_con_pacientes_existentes (test_web_flask.TestWebFlask.test_demo_con_pacientes_existentes) ... ok
+test_inicio_acceso_y_paginas (test_web_flask.TestWebFlask.test_inicio_acceso_y_paginas) ... ok
+test_permisos_sin_login (test_web_flask.TestWebFlask.test_permisos_sin_login) ... ok
+test_precarga_y_reporte_csv (test_web_flask.TestWebFlask.test_precarga_y_reporte_csv) ... ok
+
+----------------------------------------------------------------------
+Ran 50 tests in 25.160s
+
+OK
+
+[
+  {
+    "comando": [
+      "C:\\Users\\Jan\\Downloads\\Tesis_Angel_Consultorio_Codigo_Completo\\Tesis_Angel_Consultorio\\.venv-clean-final\\Scripts\\python.exe",
+      "-m",
+      "py_compile",
+      "app.py",
+      "db.py",
+      "clock_local.py",
+      "backup_db.py"
+    ],
+    "codigo_salida": 0,
+    "salida": ""
+  },
+  {
+    "comando": [
+      "node",
+      "--check",
+      "static/app.js"
+    ],
+    "codigo_salida": 0,
+    "salida": ""
+  },
+  {
+    "comando": [
+      "C:\\Users\\Jan\\Downloads\\Tesis_Angel_Consultorio_Codigo_Completo\\Tesis_Angel_Consultorio\\.venv-clean-final\\Scripts\\python.exe",
+      "-m",
+      "pip",
+      "check"
+    ],
+    "codigo_salida": 0,
+    "salida": "No broken requirements found.\n"
+  }
+]

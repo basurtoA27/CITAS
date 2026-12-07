@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block title %}Citas{% endblock %}
+{% block content %}
+<div class="page-heading"><div><span class="eyebrow">AGENDA</span><h1>Citas médicas</h1><p class="muted">Programa, confirma, reprograma y realiza seguimiento de las atenciones.</p></div>
+{% if me['role'] in ('admin','recepcion') %}<a href="{{ url_for('appointment_form') }}" class="btn btn-primary">+ Agendar cita</a>{% endif %}</div>
+<section class="panel"><form class="filters" method="get" action="{{ url_for('appointments') }}"><div class="field"><label for="fecha">Fecha</label><input class="control" type="date" name="fecha" id="fecha" value="{{ request.args.get('fecha','') }}"></div><div class="field"><label for="estado">Estado</label><select class="control" id="estado" name="estado"><option value="">Todos los estados</option>{% for key,value in statuses.items() %}<option value="{{ key }}" {% if request.args.get('estado')==key %}selected{% endif %}>{{ value }}</option>{% endfor %}</select></div>{% if me['role']!='medico' %}<div class="field"><label for="doctor">Médico</label><select class="control" id="doctor" name="doctor"><option value="">Todos</option>{% for d in doctors %}<option value="{{ d['id'] }}" {% if request.args.get('doctor')==d['id']|string %}selected{% endif %}>{{ d['name'] }}</option>{% endfor %}</select></div>{% endif %}<div class="field"><label for="q">Paciente o documento</label><input class="control" id="q" name="q" value="{{ request.args.get('q','') }}" maxlength="80"></div><button class="btn btn-secondary" type="submit">Filtrar</button><a class="btn btn-quiet" href="{{ url_for('appointments') }}">Limpiar</a></form>
+<div class="table-wrap"><table><thead><tr><th>ID / Fecha</th><th>Paciente</th><th>Profesional</th><th>Estado</th><th>Turno</th><th>Acciones</th></tr></thead><tbody>
+{% for a in rows %}<tr><td><span class="small-muted">#{{ a['id'] }}</span><strong class="block">{{ a['start_at'][8:10] }}/{{ a['start_at'][5:7] }}/{{ a['start_at'][:4] }}</strong><span class="muted">{{ a['start_at'][11:16] }}–{{ a['end_at'][11:16] }}</span></td><td><strong>{{ a['patient_name'] }}</strong><span class="small-muted block">{{ a['patient_document'] }}</span></td><td>{{ a['doctor_name'] }}</td><td><span class="status {{ a['status'] }}">{{ statuses[a['status']] }}</span></td><td>{% if a['turn_number'] %}<span class="turn-chip">#{{ a['turn_number'] }}</span>{% else %}<span class="muted">—</span>{% endif %}</td><td><div class="actions action-stack">
+{% if me['role'] in ('admin','recepcion') and a['status'] in ('programada','confirmada') and not a['turn_number'] %}<a class="btn btn-quiet btn-sm" href="{{ url_for('appointment_form',identificador=a['id']) }}">Reprogramar</a>{% endif %}
+{% if a['status'] in ('programada','confirmada','en_atencion') %}
+<form method="post" action="{{ url_for('appointment_status',identificador=a['id']) }}" class="action-form"><input type="hidden" name="_csrf" value="{{ csrf }}"><label class="visually-hidden" for="s-{{ a['id'] }}">Cambiar estado de cita {{ a['id'] }}</label><select class="control control-small" id="s-{{ a['id'] }}" name="status" required><option value="">Cambiar estado...</option>
+{% if a['status']=='programada' and me['role'] in ('admin','recepcion') %}<option value="confirmada">Confirmar</option>{% endif %}
+{% if a['status'] in ('programada','confirmada') and me['role'] in ('admin','recepcion') %}<option value="cancelada">Cancelar</option>{% endif %}
+{% if a['status'] in ('programada','confirmada') and a['turn_number'] and me['role'] in ('admin','medico') %}<option value="en_atencion">Iniciar atención</option>{% endif %}
+{% if a['status']=='en_atencion' and me['role'] in ('admin','medico') %}<option value="completada">Completar</option>{% endif %}
+{% if a['status'] in ('programada','confirmada') %}<option value="no_asistio">No asistió</option>{% endif %}
+</select><button type="submit" class="btn btn-primary btn-sm">Aplicar</button></form>
+{% endif %}
+</div></td></tr>{% else %}<tr><td colspan="6" class="empty">No hay citas con estos filtros.</td></tr>{% endfor %}
+</tbody></table></div>
+<p class="table-note">Resultados paginados; use los filtros para localizar una cita. La regla de superposición se comprueba también en el servidor antes de guardar.</p>
+</section>
+{% include '_pagination.html' %}{% endblock %}

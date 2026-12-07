@@ -1,0 +1,24 @@
+{
+  "esquema_reconstruido": true,
+  "tablas": [
+    "appointments",
+    "audit",
+    "doctor_blocks",
+    "doctors",
+    "patients",
+    "schedules",
+    "turns",
+    "users"
+  ],
+  "suite_aprobada": 50,
+  "resoluciones_comprobadas": 15,
+  "sin_desbordamiento_de_pagina": true,
+  "exclusiones": [
+    "data/",
+    ".venv*/",
+    "archivos ocultos",
+    "SQLite",
+    "secretos locales"
+  ],
+  "nota": "La captura de terminal no está incluida; se entrega el log auténtico."
+}

@@ -1,0 +1,122 @@
+[
+  {
+    "requested_width": 1440,
+    "height": 900,
+    "route": "/",
+    "actual_width": 1440,
+    "heading": "Resumen del consultorio",
+    "page_width": 1440
+  },
+  {
+    "requested_width": 1440,
+    "height": 900,
+    "route": "/citas/nueva",
+    "actual_width": 1440,
+    "heading": "Agendar nueva cita",
+    "page_width": 1440
+  },
+  {
+    "requested_width": 1440,
+    "height": 900,
+    "route": "/usuarios",
+    "actual_width": 1440,
+    "heading": "Usuarios del sistema",
+    "page_width": 1440
+  },
+  {
+    "requested_width": 1440,
+    "height": 900,
+    "route": "/calendario",
+    "actual_width": 1440,
+    "heading": "Calendario de citas",
+    "page_width": 1425
+  },
+  {
+    "requested_width": 1440,
+    "height": 900,
+    "route": "/medicos/1/ausencias",
+    "actual_width": 1440,
+    "heading": "Ausencias de Dra. Profesional Ficticia",
+    "page_width": 1425
+  },
+  {
+    "requested_width": 1024,
+    "height": 768,
+    "route": "/",
+    "actual_width": 1024,
+    "heading": "Resumen del consultorio",
+    "page_width": 1009
+  },
+  {
+    "requested_width": 1024,
+    "height": 768,
+    "route": "/citas/nueva",
+    "actual_width": 1024,
+    "heading": "Agendar nueva cita",
+    "page_width": 1009
+  },
+  {
+    "requested_width": 1024,
+    "height": 768,
+    "route": "/usuarios",
+    "actual_width": 1024,
+    "heading": "Usuarios del sistema",
+    "page_width": 1009
+  },
+  {
+    "requested_width": 1024,
+    "height": 768,
+    "route": "/calendario",
+    "actual_width": 1024,
+    "heading": "Calendario de citas",
+    "page_width": 1009
+  },
+  {
+    "requested_width": 1024,
+    "height": 768,
+    "route": "/medicos/1/ausencias",
+    "actual_width": 1024,
+    "heading": "Ausencias de Dra. Profesional Ficticia",
+    "page_width": 1009
+  },
+  {
+    "requested_width": 390,
+    "height": 844,
+    "route": "/",
+    "actual_width": 390,
+    "heading": "Resumen del consultorio",
+    "page_width": 375
+  },
+  {
+    "requested_width": 390,
+    "height": 844,
+    "route": "/citas/nueva",
+    "actual_width": 390,
+    "heading": "Agendar nueva cita",
+    "page_width": 375
+  },
+  {
+    "requested_width": 390,
+    "height": 844,
+    "route": "/usuarios",
+    "actual_width": 390,
+    "heading": "Usuarios del sistema",
+    "page_width": 375
+  },
+  {
+    "requested_width": 390,
+    "height": 844,
+    "route": "/calendario",
+    "actual_width": 390,
+    "heading": "Calendario de citas",
+    "page_width": 375
+  },
+  {
+    "requested_width": 390,
+    "height": 844,
+    "route": "/medicos/1/ausencias",
+    "actual_width": 390,
+    "heading": "Ausencias de Dra. Profesional Ficticia",
+    "page_width": 375
+  }
+]

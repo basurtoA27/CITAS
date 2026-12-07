@@ -1,0 +1,5 @@
+{% if pagination is defined %}<nav class="pagination-bar" aria-label="Paginación">
+{% if pagination.page > 1 %}<a class="btn btn-secondary" href="{{ pagination.previous }}">← Anterior</a>{% endif %}
+<span>Página {{ pagination.page }} de {{ pagination.pages }} · {{ pagination.total }} registros</span>
+{% if pagination.page < pagination.pages %}<a class="btn btn-secondary" href="{{ pagination.following }}">Siguiente →</a>{% endif %}
+</nav>{% endif %}

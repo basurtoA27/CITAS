@@ -1,0 +1,586 @@
+[
+  {
+    "method": "GET",
+    "path": "/login",
+    "expected": 200,
+    "observed": 200,
+    "assertion": "HTTP esperado",
+    "result": "APROBADO"
+  },
+  {
+    "method": "POST",
+    "path": "/login",
+    "expected": 200,
+    "observed": 200,
+    "assertion": "HTTP esperado",
+    "result": "APROBADO"
+  },
+  {
+    "method": "GET",
+    "path": "/citas",
+    "expected": 200,
+    "observed": 200,
+    "assertion": "HTTP esperado",
+    "result": "APROBADO"
+  },
+  {
+    "method": "POST",
+    "path": "/perfil",
+    "expected": 200,
+    "observed": 200,
+    "assertion": "Contraseña actualizada",
+    "result": "APROBADO"
+  },
+  {
+    "method": "POST",
+    "path": "/pacientes/nuevo",
+    "expected": 200,
+    "observed": 200,
+    "assertion": "guardado correctamente",
+    "result": "APROBADO"
+  },
+  {
+    "method": "POST",
+    "path": "/pacientes/1/editar",
+    "expected": 200,
+    "observed": 200,
+    "assertion": "guardado correctamente",
+    "result": "APROBADO"
+  },
+  {
+    "method": "POST",
+    "path": "/pacientes/nuevo",
+    "expected": 200,
+    "observed": 200,
+    "assertion": "Ya existe ese documento",
+    "result": "APROBADO"
+  },
+  {
+    "method": "POST",
+    "path": "/pacientes/1/estado",
+    "expected": 200,
+    "observed": 200,
+    "assertion": "Estado del paciente actualizado",
+    "result": "APROBADO"
+  },
+  {
+    "method": "POST",
+    "path": "/pacientes/1/estado",
+    "expected": 200,
+    "observed": 200,
+    "assertion": "Estado del paciente actualizado",
+    "result": "APROBADO"
+  },
+  {
+    "method": "POST",
+    "path": "/medicos/nuevo",
+    "expected": 200,
+    "observed": 200,
+    "assertion": "Médico guardado",
+    "result": "APROBADO"
+  },
+  {
+    "method": "POST",
+    "path": "/medicos/1/editar",
+    "expected": 200,
+    "observed": 200,
+    "assertion": "Médico guardado",
+    "result": "APROBADO"
+  },
+  {
+    "method": "POST",
+    "path": "/medicos/1/estado",
+    "expected": 200,
+    "observed": 200,
+    "assertion": "Estado del médico actualizado",
+    "result": "APROBADO"
+  },
+  {
+    "method": "POST",
+    "path": "/medicos/1/estado",
+    "expected": 200,
+    "observed": 200,
+    "assertion": "Estado del médico actualizado",
+    "result": "APROBADO"
+  },
+  {
+    "method": "POST",
+    "path": "/medicos/1/horarios",
+    "expected": 200,
+    "observed": 200,
+    "assertion": "Horario añadido",
+    "result": "APROBADO"
+  },
+  {
+    "method": "POST",
+    "path": "/medicos/1/horarios",
+    "expected": 200,
+    "observed": 200,
+    "assertion": "Horario añadido",
+    "result": "APROBADO"
+  },
+  {
+    "method": "POST",
+    "path": "/medicos/1/horarios",
+    "expected": 200,
+    "observed": 200,
+    "assertion": "Horario añadido",
+    "result": "APROBADO"
+  },
+  {
+    "method": "POST",
+    "path": "/medicos/1/horarios",
+    "expected": 200,
+    "observed": 200,
+    "assertion": "Horario añadido",
+    "result": "APROBADO"
+  },
+  {
+    "method": "POST",
+    "path": "/medicos/1/horarios",
+    "expected": 200,
+    "observed": 200,
+    "assertion": "Horario añadido",
+    "result": "APROBADO"
+  },
+  {
+    "method": "POST",
+    "path": "/medicos/1/horarios",
+    "expected": 200,
+    "observed": 200,
+    "assertion": "Horario añadido",
+    "result": "APROBADO"
+  },
+  {
+    "method": "POST",
+    "path": "/medicos/1/horarios",
+    "expected": 200,
+    "observed": 200,
+    "assertion": "Horario añadido",
+    "result": "APROBADO"
+  },
+  {
+    "method": "POST",
+    "path": "/medicos/1/horarios",
+    "expected": 200,
+    "observed": 200,
+    "assertion": "superpone",
+    "result": "APROBADO"
+  },
+  {
+    "method": "POST",
+    "path": "/citas/nueva",
+    "expected": 200,
+    "observed": 200,
+    "assertion": "guardada sin conflictos",
+    "result": "APROBADO"
+  },
+  {
+    "method": "POST",
+    "path": "/citas/nueva",
+    "expected": 200,
+    "observed": 200,
+    "assertion": "Horario ocupado",
+    "result": "APROBADO"
+  },
+  {
+    "method": "POST",
+    "path": "/citas/1/estado",
+    "expected": 200,
+    "observed": 200,
+    "assertion": "Estado actualizado",
+    "result": "APROBADO"
+  },
+  {
+    "method": "POST",
+    "path": "/citas/1/editar",
+    "expected": 200,
+    "observed": 200,
+    "assertion": "guardada sin conflictos",
+    "result": "APROBADO"
+  },
+  {
+    "method": "POST",
+    "path": "/citas/1/estado",
+    "expected": 200,
+    "observed": 200,
+    "assertion": "Estado actualizado",
+    "result": "APROBADO"
+  },
+  {
+    "method": "POST",
+    "path": "/citas/nueva",
+    "expected": 200,
+    "observed": 200,
+    "assertion": "guardada sin conflictos",
+    "result": "APROBADO"
+  },
+  {
+    "method": "POST",
+    "path": "/citas/2/estado",
+    "expected": 200,
+    "observed": 200,
+    "assertion": "Estado actualizado",
+    "result": "APROBADO"
+  },
+  {
+    "method": "POST",
+    "path": "/medicos/1/ausencias",
+    "expected": 200,
+    "observed": 200,
+    "assertion": "Ausencia registrada",
+    "result": "APROBADO"
+  },
+  {
+    "method": "POST",
+    "path": "/citas/nueva",
+    "expected": 200,
+    "observed": 200,
+    "assertion": "ausencia o bloqueo",
+    "result": "APROBADO"
+  },
+  {
+    "method": "POST",
+    "path": "/citas/nueva",
+    "expected": 200,
+    "observed": 200,
+    "assertion": "guardada sin conflictos",
+    "result": "APROBADO"
+  },
+  {
+    "method": "POST",
+    "path": "/citas/3/turno",
+    "expected": 200,
+    "observed": 200,
+    "assertion": "emitido correctamente",
+    "result": "APROBADO"
+  },
+  {
+    "method": "POST",
+    "path": "/citas/3/turno",
+    "expected": 200,
+    "observed": 200,
+    "assertion": "ya tiene un turno",
+    "result": "APROBADO"
+  },
+  {
+    "method": "POST",
+    "path": "/citas/3/estado",
+    "expected": 200,
+    "observed": 200,
+    "assertion": "Estado actualizado",
+    "result": "APROBADO"
+  },
+  {
+    "method": "POST",
+    "path": "/citas/3/estado",
+    "expected": 200,
+    "observed": 200,
+    "assertion": "Estado actualizado",
+    "result": "APROBADO"
+  },
+  {
+    "method": "POST",
+    "path": "/citas/3/estado",
+    "expected": 200,
+    "observed": 200,
+    "assertion": "no está permitido",
+    "result": "APROBADO"
+  },
+  {
+    "method": "POST",
+    "path": "/usuarios",
+    "expected": 200,
+    "observed": 200,
+    "assertion": "Usuario creado",
+    "result": "APROBADO"
+  },
+  {
+    "method": "POST",
+    "path": "/usuarios",
+    "expected": 200,
+    "observed": 200,
+    "assertion": "Usuario creado",
+    "result": "APROBADO"
+  },
+  {
+    "method": "POST",
+    "path": "/usuarios/2/editar",
+    "expected": 200,
+    "observed": 200,
+    "assertion": "Usuario actualizado",
+    "result": "APROBADO"
+  },
+  {
+    "method": "GET",
+    "path": "/login",
+    "expected": 200,
+    "observed": 200,
+    "assertion": "HTTP esperado",
+    "result": "APROBADO"
+  },
+  {
+    "method": "POST",
+    "path": "/login",
+    "expected": 200,
+    "observed": 200,
+    "assertion": "HTTP esperado",
+    "result": "APROBADO"
+  },
+  {
+    "method": "POST",
+    "path": "/perfil",
+    "expected": 200,
+    "observed": 200,
+    "assertion": "HTTP esperado",
+    "result": "APROBADO"
+  },
+  {
+    "method": "GET",
+    "path": "/usuarios",
+    "expected": 403,
+    "observed": 403,
+    "assertion": "HTTP esperado",
+    "result": "APROBADO"
+  },
+  {
+    "method": "GET",
+    "path": "/auditoria",
+    "expected": 403,
+    "observed": 403,
+    "assertion": "HTTP esperado",
+    "result": "APROBADO"
+  },
+  {
+    "method": "POST",
+    "path": "/usuarios",
+    "expected": 403,
+    "observed": 403,
+    "assertion": "HTTP esperado",
+    "result": "APROBADO"
+  },
+  {
+    "method": "GET",
+    "path": "/citas",
+    "expected": 200,
+    "observed": 200,
+    "assertion": "HTTP esperado",
+    "result": "APROBADO"
+  },
+  {
+    "method": "GET",
+    "path": "/calendario",
+    "expected": 200,
+    "observed": 200,
+    "assertion": "HTTP esperado",
+    "result": "APROBADO"
+  },
+  {
+    "method": "GET",
+    "path": "/reportes",
+    "expected": 200,
+    "observed": 200,
+    "assertion": "HTTP esperado",
+    "result": "APROBADO"
+  },
+  {
+    "method": "POST",
+    "path": "/logout",
+    "expected": 200,
+    "observed": 200,
+    "assertion": "HTTP esperado",
+    "result": "APROBADO"
+  },
+  {
+    "method": "GET",
+    "path": "/login",
+    "expected": 200,
+    "observed": 200,
+    "assertion": "HTTP esperado",
+    "result": "APROBADO"
+  },
+  {
+    "method": "POST",
+    "path": "/login",
+    "expected": 200,
+    "observed": 200,
+    "assertion": "HTTP esperado",
+    "result": "APROBADO"
+  },
+  {
+    "method": "POST",
+    "path": "/perfil",
+    "expected": 200,
+    "observed": 200,
+    "assertion": "HTTP esperado",
+    "result": "APROBADO"
+  },
+  {
+    "method": "GET",
+    "path": "/usuarios",
+    "expected": 403,
+    "observed": 403,
+    "assertion": "HTTP esperado",
+    "result": "APROBADO"
+  },
+  {
+    "method": "GET",
+    "path": "/auditoria",
+    "expected": 403,
+    "observed": 403,
+    "assertion": "HTTP esperado",
+    "result": "APROBADO"
+  },
+  {
+    "method": "POST",
+    "path": "/usuarios",
+    "expected": 403,
+    "observed": 403,
+    "assertion": "HTTP esperado",
+    "result": "APROBADO"
+  },
+  {
+    "method": "GET",
+    "path": "/citas",
+    "expected": 200,
+    "observed": 200,
+    "assertion": "HTTP esperado",
+    "result": "APROBADO"
+  },
+  {
+    "method": "GET",
+    "path": "/calendario",
+    "expected": 200,
+    "observed": 200,
+    "assertion": "HTTP esperado",
+    "result": "APROBADO"
+  },
+  {
+    "method": "GET",
+    "path": "/reportes",
+    "expected": 200,
+    "observed": 200,
+    "assertion": "HTTP esperado",
+    "result": "APROBADO"
+  },
+  {
+    "method": "POST",
+    "path": "/logout",
+    "expected": 200,
+    "observed": 200,
+    "assertion": "HTTP esperado",
+    "result": "APROBADO"
+  },
+  {
+    "method": "GET",
+    "path": "/",
+    "expected": 200,
+    "observed": 200,
+    "assertion": "HTTP esperado",
+    "result": "APROBADO"
+  },
+  {
+    "method": "GET",
+    "path": "/pacientes",
+    "expected": 200,
+    "observed": 200,
+    "assertion": "HTTP esperado",
+    "result": "APROBADO"
+  },
+  {
+    "method": "GET",
+    "path": "/medicos",
+    "expected": 200,
+    "observed": 200,
+    "assertion": "HTTP esperado",
+    "result": "APROBADO"
+  },
+  {
+    "method": "GET",
+    "path": "/medicos/1/horarios",
+    "expected": 200,
+    "observed": 200,
+    "assertion": "HTTP esperado",
+    "result": "APROBADO"
+  },
+  {
+    "method": "GET",
+    "path": "/medicos/1/ausencias",
+    "expected": 200,
+    "observed": 200,
+    "assertion": "HTTP esperado",
+    "result": "APROBADO"
+  },
+  {
+    "method": "GET",
+    "path": "/citas",
+    "expected": 200,
+    "observed": 200,
+    "assertion": "HTTP esperado",
+    "result": "APROBADO"
+  },
+  {
+    "method": "GET",
+    "path": "/calendario",
+    "expected": 200,
+    "observed": 200,
+    "assertion": "HTTP esperado",
+    "result": "APROBADO"
+  },
+  {
+    "method": "GET",
+    "path": "/turnos",
+    "expected": 200,
+    "observed": 200,
+    "assertion": "HTTP esperado",
+    "result": "APROBADO"
+  },
+  {
+    "method": "GET",
+    "path": "/reportes",
+    "expected": 200,
+    "observed": 200,
+    "assertion": "HTTP esperado",
+    "result": "APROBADO"
+  },
+  {
+    "method": "GET",
+    "path": "/usuarios",
+    "expected": 200,
+    "observed": 200,
+    "assertion": "HTTP esperado",
+    "result": "APROBADO"
+  },
+  {
+    "method": "GET",
+    "path": "/auditoria",
+    "expected": 200,
+    "observed": 200,
+    "assertion": "HTTP esperado",
+    "result": "APROBADO"
+  },
+  {
+    "method": "GET",
+    "path": "/reportes/exportar.csv?desde=2026-11-18&hasta=2026-11-19",
+    "expected": 200,
+    "observed": 200,
+    "assertion": "HTTP esperado",
+    "result": "APROBADO"
+  },
+  {
+    "method": "POST",
+    "path": "/logout",
+    "expected": 200,
+    "observed": 200,
+    "assertion": "HTTP esperado",
+    "result": "APROBADO"
+  },
+  {
+    "method": "GET",
+    "path": "/",
+    "expected": 200,
+    "observed": 200,
+    "assertion": "HTTP esperado",
+    "result": "APROBADO"
+  }
+]

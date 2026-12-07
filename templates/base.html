@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sistema local de gestión de citas y turnos para consultorios">
+  <title>{% block title %}Panel{% endblock %} · CitaFácil</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='bootstrap.min.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script defer src="{{ url_for('static',filename='app.js') }}"></script>
+</head>
+<body>
+{% if me %}
+<div class="layout">
+  <aside class="sidebar" id="main-menu">
+    <a href="{{ url_for('dashboard') }}" class="brand">
+      <span class="brand-mark">+</span><span>Cita<span class="brand-accent">Fácil</span><small>Gestión de consultorios</small></span>
+    </a>
+    <p class="nav-section">ESPACIO DE TRABAJO</p>
+    <nav aria-label="Navegación principal">
+      <a class="nav-link {% if request.endpoint=='dashboard' %}active{% endif %}" href="{{ url_for('dashboard') }}"><span class="nav-icon">▦</span> Resumen</a>
+      <a class="nav-link {% if request.endpoint in ('appointments','appointment_form') %}active{% endif %}" href="{{ url_for('appointments') }}"><span class="nav-icon">▤</span> Citas</a>
+      <a class="nav-link {% if request.endpoint=='calendar' %}active{% endif %}" href="{{ url_for('calendar') }}"><span class="nav-icon">▦</span> Calendario</a>
+      <a class="nav-link {% if request.endpoint=='turns' %}active{% endif %}" href="{{ url_for('turns') }}"><span class="nav-icon">⌗</span> Turnos</a>
+      {% if me['role'] in ('admin','recepcion') %}
+      <a class="nav-link {% if request.endpoint in ('patients','patient_form') %}active{% endif %}" href="{{ url_for('patients') }}"><span class="nav-icon">♙</span> Pacientes</a>
+      <a class="nav-link {% if request.endpoint in ('doctors','doctor_form','schedules') %}active{% endif %}" href="{{ url_for('doctors') }}"><span class="nav-icon">✚</span> Médicos</a>
+      {% endif %}
+      <a class="nav-link {% if request.endpoint in ('reports','report_csv') %}active{% endif %}" href="{{ url_for('reports') }}"><span class="nav-icon">▥</span> Reportes</a>
+      {% if me['role']=='admin' %}
+      <p class="nav-section">ADMINISTRACIÓN</p>
+      <a class="nav-link {% if request.endpoint=='users' %}active{% endif %}" href="{{ url_for('users') }}"><span class="nav-icon">⚙</span> Usuarios y permisos</a><a class="nav-link" href="{{ url_for('audit_log') }}">Registro de auditoría</a>
+      {% endif %}
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="user-avatar">{{ me['display_name'][:1]|upper }}</div>
+      <div class="user-meta"><strong>{{ me['display_name'] }}</strong><span>{{ {'admin':'Administrador','recepcion':'Recepción','medico':'Médico'}[me['role']] }}</span></div>
+      <a class="round-link" title="Cambiar contraseña" href="{{ url_for('profile') }}">⚙</a>
+    </div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><button type="button" class="mobile-menu" aria-label="Abrir o cerrar menú" aria-controls="main-menu" aria-expanded="false">☰</button><span class="top-eyebrow">Sistema de atención · Prototipo académico</span>
+    <div class="top-right"><span class="online-dot"></span><span>Operativo localmente</span>
+      <form method="post" action="{{ url_for('logout') }}"><input type="hidden" name="_csrf" value="{{ csrf }}"><button type="submit" class="btn btn-quiet btn-sm">Cerrar sesión</button></form>
+    </div></header>
+    <div class="content">
+      {% with notifications = get_flashed_messages(with_categories=true) %}
+      {% if notifications %}{% for category,message in notifications %}<div role="alert" class="alert alert-{{ category }}">{{ message }}<button type="button" class="dismiss-alert" aria-label="Cerrar aviso">×</button></div>{% endfor %}{% endif %}
+      {% endwith %}
+      {% block content %}{% endblock %}
+      <footer class="footer">CitaFácil · Desarrollo de Software · Convocatoria 11 <span>Uso académico local. No almacenar historias clínicas.</span></footer>
+    </div>
+  </main>
+</div>
+{% else %}
+  {% with notifications = get_flashed_messages(with_categories=true) %}
+  {% if notifications %}<div class="auth-alerts">{% for category,message in notifications %}<div role="alert" class="alert alert-{{ category }}">{{ message }}</div>{% endfor %}</div>{% endif %}
+  {% endwith %}
+  {% block anonymous %}{% endblock %}
+{% endif %}
+</body></html>

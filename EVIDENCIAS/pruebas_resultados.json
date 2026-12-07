@@ -1,0 +1,257 @@
+{
+  "ambiente": {
+    "fecha_ecuador": "2026-11-18T19:22:44",
+    "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+    "sistema": "Windows-11-10.0.26300-SP0",
+    "sqlite": "3.53.1",
+    "dependencias": {
+      "Flask": "3.1.3",
+      "Werkzeug": "3.1.9",
+      "Jinja2": "3.1.6",
+      "click": "8.5.1",
+      "blinker": "1.9.0",
+      "itsdangerous": "2.2.0",
+      "MarkupSafe": "3.0.4"
+    }
+  },
+  "ejecutadas": 50,
+  "fallos": 0,
+  "errores": 0,
+  "omitidas": 0,
+  "casos": [
+    {
+      "id": "test_cierre.TestCierre.test_ausencia_completa_y_parcial",
+      "estado": "APROBADO"
+    },
+    {
+      "id": "test_cierre.TestCierre.test_ausencias_entrada_invalida",
+      "estado": "APROBADO"
+    },
+    {
+      "id": "test_cierre.TestCierre.test_backup_no_incluye_cambios_sin_confirmar",
+      "estado": "APROBADO"
+    },
+    {
+      "id": "test_cierre.TestCierre.test_ciclo_citas_http",
+      "estado": "APROBADO"
+    },
+    {
+      "id": "test_cierre.TestCierre.test_concurrencia_dos_solicitudes_http",
+      "estado": "APROBADO"
+    },
+    {
+      "id": "test_cierre.TestCierre.test_cookie_y_sesion_desactivada",
+      "estado": "APROBADO"
+    },
+    {
+      "id": "test_cierre.TestCierre.test_crud_medico_y_horarios",
+      "estado": "APROBADO"
+    },
+    {
+      "id": "test_cierre.TestCierre.test_crud_paciente_y_duplicado",
+      "estado": "APROBADO"
+    },
+    {
+      "id": "test_cierre.TestCierre.test_csv_totales_unicode_formulas_y_filtros",
+      "estado": "APROBADO"
+    },
+    {
+      "id": "test_cierre.TestCierre.test_demo_documentos_reservados_no_modifica_datos",
+      "estado": "APROBADO"
+    },
+    {
+      "id": "test_cierre.TestCierre.test_desactivacion_con_citas_conserva_historial",
+      "estado": "APROBADO"
+    },
+    {
+      "id": "test_cierre.TestCierre.test_fechas_extremas_calendario_sin_error_interno",
+      "estado": "APROBADO"
+    },
+    {
+      "id": "test_cierre.TestCierre.test_hora_ecuador_con_fecha_utc_diferente",
+      "estado": "APROBADO"
+    },
+    {
+      "id": "test_cierre.TestCierre.test_medico_solo_agenda_propia_y_no_scope_nulo",
+      "estado": "APROBADO"
+    },
+    {
+      "id": "test_cierre.TestCierre.test_migracion_desde_esquema_anterior",
+      "estado": "APROBADO"
+    },
+    {
+      "id": "test_cierre.TestCierre.test_migracion_idempotente_no_pierde_datos",
+      "estado": "APROBADO"
+    },
+    {
+      "id": "test_cierre.TestCierre.test_no_elimina_horario_con_citas_activas",
+      "estado": "APROBADO"
+    },
+    {
+      "id": "test_cierre.TestCierre.test_paginacion_pacientes_y_citas",
+      "estado": "APROBADO"
+    },
+    {
+      "id": "test_cierre.TestCierre.test_permisos_navegacion_y_solicitudes_directas",
+      "estado": "APROBADO"
+    },
+    {
+      "id": "test_cierre.TestCierre.test_reset_supervisado_e_invalida_sesion",
+      "estado": "APROBADO"
+    },
+    {
+      "id": "test_cierre.TestCierre.test_respaldo_restauracion_ficticia",
+      "estado": "APROBADO"
+    },
+    {
+      "id": "test_cierre.TestCierre.test_sesion_csrf_y_logout",
+      "estado": "APROBADO"
+    },
+    {
+      "id": "test_cierre.TestCierre.test_sesion_expira_tras_inactividad",
+      "estado": "APROBADO"
+    },
+    {
+      "id": "test_cierre.TestCierre.test_turnos_diarios_estados_y_no_asistencia",
+      "estado": "APROBADO"
+    },
+    {
+      "id": "test_cierre.TestCierre.test_usuarios_edicion_duplicados_y_ultimo_admin",
+      "estado": "APROBADO"
+    },
+    {
+      "id": "test_cierre.TestCierre.test_validacion_backend_no_guarda_entradas_invalidas",
+      "estado": "APROBADO"
+    },
+    {
+      "id": "test_plantillas.TestTemplates.test_assets_locales",
+      "estado": "APROBADO"
+    },
+    {
+      "id": "test_plantillas.TestTemplates.test_sintaxis_jinja_de_todas_las_paginas",
+      "estado": "APROBADO"
+    },
+    {
+      "id": "test_reglas.TestReglas.test_cancelacion_libera_horario",
+      "estado": "APROBADO"
+    },
+    {
+      "id": "test_reglas.TestReglas.test_circuito_turno_completado",
+      "estado": "APROBADO"
+    },
+    {
+      "id": "test_reglas.TestReglas.test_conflicto_no_debe_aparecer_entre_medicos",
+      "estado": "APROBADO"
+    },
+    {
+      "id": "test_reglas.TestReglas.test_esquema_y_claves_foraneas",
+      "estado": "APROBADO"
+    },
+    {
+      "id": "test_reglas.TestReglas.test_no_inicia_sin_turno",
+      "estado": "APROBADO"
+    },
+    {
+      "id": "test_reglas.TestReglas.test_no_reprograma_cita_con_turno",
+      "estado": "APROBADO"
+    },
+    {
+      "id": "test_reglas.TestReglas.test_no_se_puede_generar_turno_en_otro_dia",
+      "estado": "APROBADO"
+    },
+    {
+      "id": "test_reglas.TestReglas.test_permite_citas_contiguas",
+      "estado": "APROBADO"
+    },
+    {
+      "id": "test_reglas.TestReglas.test_rechaza_cita_pasada",
+      "estado": "APROBADO"
+    },
+    {
+      "id": "test_reglas.TestReglas.test_rechaza_duracion_invalida",
+      "estado": "APROBADO"
+    },
+    {
+      "id": "test_reglas.TestReglas.test_rechaza_horario_no_disponible",
+      "estado": "APROBADO"
+    },
+    {
+      "id": "test_reglas.TestReglas.test_rechaza_superposicion",
+      "estado": "APROBADO"
+    },
+    {
+      "id": "test_reglas.TestReglas.test_registrar_cita_correcta",
+      "estado": "APROBADO"
+    },
+    {
+      "id": "test_reglas.TestReglas.test_reprogramar_ignorando_la_misma_cita",
+      "estado": "APROBADO"
+    },
+    {
+      "id": "test_reglas.TestReglas.test_rol_medico_no_confirma",
+      "estado": "APROBADO"
+    },
+    {
+      "id": "test_reglas.TestReglas.test_turno_unico_y_secuencial",
+      "estado": "APROBADO"
+    },
+    {
+      "id": "test_web_flask.TestWebFlask.test_bloquear_recepcion_con_un_solo_administrador",
+      "estado": "APROBADO"
+    },
+    {
+      "id": "test_web_flask.TestWebFlask.test_csrf_necesario",
+      "estado": "APROBADO"
+    },
+    {
+      "id": "test_web_flask.TestWebFlask.test_demo_con_pacientes_existentes",
+      "estado": "APROBADO"
+    },
+    {
+      "id": "test_web_flask.TestWebFlask.test_inicio_acceso_y_paginas",
+      "estado": "APROBADO"
+    },
+    {
+      "id": "test_web_flask.TestWebFlask.test_permisos_sin_login",
+      "estado": "APROBADO"
+    },
+    {
+      "id": "test_web_flask.TestWebFlask.test_precarga_y_reporte_csv",
+      "estado": "APROBADO"
+    }
+  ],
+  "comprobaciones": [
+    {
+      "comando": [
+        "C:\\Users\\Jan\\Downloads\\Tesis_Angel_Consultorio_Codigo_Completo\\Tesis_Angel_Consultorio\\.venv-clean-final\\Scripts\\python.exe",
+        "-m",
+        "py_compile",
+        "app.py",
+        "db.py",
+        "clock_local.py",
+        "backup_db.py"
+      ],
+      "codigo_salida": 0,
+      "salida": ""
+    },
+    {
+      "comando": [
+        "node",
+        "--check",
+        "static/app.js"
+      ],
+      "codigo_salida": 0,
+      "salida": ""
+    },
+    {
+      "comando": [
+        "C:\\Users\\Jan\\Downloads\\Tesis_Angel_Consultorio_Codigo_Completo\\Tesis_Angel_Consultorio\\.venv-clean-final\\Scripts\\python.exe",
+        "-m",
+        "pip",
+        "check"
+      ],
+      "codigo_salida": 0,
+      "salida": "No broken requirements found.\n"
+    }
+  ]
+}

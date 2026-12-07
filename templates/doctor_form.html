@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block title %}{{ 'Editar médico' if item else 'Nuevo médico' }}{% endblock %}
+{% block content %}
+<div class="page-heading"><div><span class="eyebrow">MÉDICOS / FORMULARIO</span><h1>{{ 'Editar médico' if item else 'Nuevo médico' }}</h1><p class="muted">Después de registrar al profesional, configure sus horarios.</p></div><a class="btn btn-secondary" href="{{ url_for('doctors') }}">← Volver</a></div>
+<section class="panel form-panel"><form method="post" class="form-grid"><input type="hidden" name="_csrf" value="{{ csrf }}">
+<div class="field field-full"><label for="name">Nombre del profesional *</label><input class="control" id="name" name="name" required minlength="3" maxlength="100" value="{{ item['name'] if item else '' }}"></div>
+<div class="field"><label for="specialty">Especialidad *</label><input class="control" id="specialty" name="specialty" required minlength="3" maxlength="100" value="{{ item['specialty'] if item else '' }}"></div>
+<div class="field"><label for="license">Número de registro (opcional)</label><input class="control" id="license" name="license" maxlength="40" value="{{ item['license'] if item else '' }}"></div>
+<div class="form-actions"><a class="btn btn-secondary" href="{{ url_for('doctors') }}">Cancelar</a><button type="submit" class="btn btn-primary">Guardar médico</button></div></form></section>
+{% endblock %}

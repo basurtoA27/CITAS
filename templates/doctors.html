@@ -1,0 +1,8 @@
+{% extends 'base.html' %}
+{% block title %}Médicos{% endblock %}
+{% block content %}
+<div class="page-heading"><div><span class="eyebrow">RECURSOS</span><h1>Equipo médico</h1><p class="muted">Profesionales registrados y sus disponibilidades.</p></div>{% if me['role']=='admin' %}<a class="btn btn-primary" href="{{ url_for('doctor_form') }}">+ Agregar médico</a>{% endif %}</div>
+<section class="panel"><div class="table-wrap"><table><thead><tr><th>Profesional</th><th>Especialidad</th><th>Registro</th><th>Estado</th><th>Acciones</th></tr></thead><tbody>
+{% for d in rows %}<tr><td><strong>{{ d['name'] }}</strong></td><td>{{ d['specialty'] }}</td><td>{{ d['license'] or '—' }}</td><td><span class="status {{ 'confirmada' if d['active'] else 'cancelada' }}">{{ 'Activo' if d['active'] else 'Inactivo' }}</span></td><td><div class="actions">{% if me['role']=='admin' %}<a class="btn btn-quiet btn-sm" href="{{ url_for('doctor_form',identificador=d['id']) }}">Editar</a><a class="btn btn-quiet btn-sm" href="{{ url_for('schedules',identificador=d['id']) }}">Horarios</a><a class="btn btn-quiet btn-sm" href="{{ url_for('doctor_blocks',identificador=d['id']) }}">Ausencias</a><form method="post" action="{{ url_for('doctor_active',identificador=d['id']) }}" data-confirm="¿Cambiar estado del médico?"><input type="hidden" name="_csrf" value="{{ csrf }}"><button class="btn btn-quiet btn-sm">{{ 'Desactivar' if d['active'] else 'Activar' }}</button></form>{% else %}<span class="small-muted">Solo consulta</span>{% endif %}</div></td></tr>
+{% else %}<tr><td class="empty" colspan="5">No hay médicos registrados.</td></tr>{% endfor %}</tbody></table></div></section>
+{% endblock %}

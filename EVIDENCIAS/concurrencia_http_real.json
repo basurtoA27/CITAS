@@ -1,0 +1,8 @@
+{
+  "resultados": [
+    "RECHAZADA_POR_CRUCE",
+    "GUARDADA"
+  ],
+  "esperado": "Una guardada y una rechazada",
+  "estado": "APROBADO"
+}

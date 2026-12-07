@@ -1,0 +1,4 @@
+﻿ID,Fecha y hora inicio,Fin,Paciente,Documento,Médico,Especialidad,Estado,Turno
+3,2026-11-18 19:08,2026-11-18 19:23,Paciente Ficticio Ángela Editada,EVID-0001,Dra. Profesional Ficticia,Medicina general,Completada,1
+1,2026-11-19 10:00,2026-11-19 10:30,Paciente Ficticio Ángela Editada,EVID-0001,Dra. Profesional Ficticia,Medicina general,Cancelada,
+2,2026-11-19 10:00,2026-11-19 10:30,Paciente Ficticio Ángela Editada,EVID-0001,Dra. Profesional Ficticia,Medicina general,No asistió,

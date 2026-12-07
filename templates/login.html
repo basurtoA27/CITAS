@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block title %}Iniciar sesión{% endblock %}
+{% block anonymous %}
+<div class="auth-page">
+  <section class="auth-intro"><div class="intro-inner"><span class="intro-icon">+</span><span class="intro-overline">ORGANIZACIÓN QUE CUIDA</span><h1>Menos esperas.<br>Mejor atención.</h1><p>Una plataforma sencilla para coordinar citas, profesionales y turnos de atención en pequeños consultorios.</p>
+  <div class="intro-stats"><span><strong>01</strong>Organiza horarios</span><span><strong>02</strong>Evita cruces</span><span><strong>03</strong>Controla turnos</span></div>
+  </div></section>
+  <section class="auth-form-area"><div class="login-card">
+    <span class="pill">ACCESO AL SISTEMA</span><h2>Bienvenido</h2><p class="muted">Ingresa con tus credenciales para continuar.</p>
+    <form method="post" action="{{ url_for('login') }}" class="stack" autocomplete="on">
+      <input type="hidden" name="_csrf" value="{{ csrf }}">
+      <label for="username">Usuario</label><input class="control" id="username" name="username" placeholder="Tu nombre de usuario" required autofocus autocomplete="username" maxlength="40">
+      <label for="password">Contraseña</label><input class="control" id="password" name="password" type="password" placeholder="Tu contraseña" required autocomplete="current-password">
+      <button class="btn btn-primary btn-block" type="submit">Ingresar al panel <span>→</span></button>
+    </form><div class="login-note">El acceso está reservado al personal autorizado. En el primer inicio deberás actualizar la contraseña de demostración. Consulta las credenciales iniciales en el archivo README.md.</div>
+    <p class="small-muted">Prototipo académico · Acceso exclusivo al personal autorizado</p>
+  </div></section>
+</div>
+{% endblock %}

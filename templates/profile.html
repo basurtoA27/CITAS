@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+{% block title %}Cambiar contraseña{% endblock %}
+{% block content %}
+<div class="page-heading"><div><span class="eyebrow">SEGURIDAD DE ACCESO</span><h1>Cambiar contraseña</h1><p class="muted">Proteja su acceso personal al sistema.</p></div></div>
+{% if me['must_change_password'] %}<div class="alert alert-info">Antes de utilizar el sistema debe reemplazar la contraseña inicial.</div>{% endif %}
+<section class="panel form-panel profile-panel"><form method="post" class="stack"><input type="hidden" name="_csrf" value="{{ csrf }}"><label for="old_password">Contraseña actual</label><input class="control" id="old_password" name="old_password" type="password" required autocomplete="current-password"><label for="new_password">Contraseña nueva</label><input class="control" id="new_password" name="new_password" type="password" minlength="10" required autocomplete="new-password"><label for="repeat_password">Repetir nueva contraseña</label><input class="control" id="repeat_password" name="repeat_password" type="password" minlength="10" required autocomplete="new-password"><p class="small-muted">Use mínimo 10 caracteres, una letra mayúscula, una minúscula y un número.</p><button type="submit" class="btn btn-primary">Actualizar contraseña</button></form></section>
+{% endblock %}

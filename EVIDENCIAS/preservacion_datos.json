@@ -1,0 +1,36 @@
+{
+  "migracion": 2,
+  "integridad": "ok",
+  "claves_foraneas": "ok",
+  "tablas_previas": {
+    "doctors": {
+      "registros_previos": 0,
+      "registros_preservados": true
+    },
+    "patients": {
+      "registros_previos": 0,
+      "registros_preservados": true
+    },
+    "schedules": {
+      "registros_previos": 0,
+      "registros_preservados": true
+    },
+    "users": {
+      "registros_previos": 1,
+      "registros_preservados": true
+    },
+    "appointments": {
+      "registros_previos": 0,
+      "registros_preservados": true
+    },
+    "turns": {
+      "registros_previos": 0,
+      "registros_preservados": true
+    },
+    "audit": {
+      "registros_previos": 4,
+      "registros_preservados": true
+    }
+  },
+  "sin_modificar_claves_o_datos": true
+}

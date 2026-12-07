@@ -1,0 +1,11 @@
+{% extends 'base.html' %}{% block title %}Ausencias médicas{% endblock %}{% block content %}
+<div class="page-heading"><div><span class="eyebrow">DISPONIBILIDAD</span><h1>Ausencias de {{ doctor['name'] }}</h1><p class="muted">No se cancelan citas automáticamente. Resuelva las citas activas antes de registrar un bloqueo.</p></div><a class="btn btn-secondary" href="{{ url_for('doctors') }}">← Médicos</a></div>
+<section class="panel form-panel"><form method="post" class="form-grid"><input type="hidden" name="_csrf" value="{{ csrf }}">
+<div class="field"><label for="day">Fecha *</label><input class="control" type="date" name="day" id="day" required></div>
+<div class="field"><label for="reason">Motivo administrativo (opcional)</label><input class="control" id="reason" name="reason" maxlength="120"><small>No escriba información clínica ni personal sensible.</small></div>
+<div class="field"><label for="start_time">Desde (opcional)</label><input class="control" type="time" id="start_time" name="start_time"></div>
+<div class="field"><label for="end_time">Hasta (opcional)</label><input class="control" type="time" id="end_time" name="end_time"></div>
+<p class="notice field-full">Deje ambas horas vacías para bloquear el día completo. Horario de Ecuador continental (UTC−05:00).</p>
+<div class="form-actions"><button class="btn btn-primary" type="submit">Registrar ausencia</button></div></form></section>
+<section class="panel"><div class="table-wrap"><table><thead><tr><th>Desde</th><th>Hasta (exclusivo)</th><th>Motivo</th><th>Estado</th><th>Acción</th></tr></thead><tbody>
+{% for b in rows %}<tr><td>{{ b['start_at'] }}</td><td>{{ b['end_at'] }}</td><td>{{ b['reason'] or '—' }}</td><td>{{ 'Activa' if b['active'] else 'Cancelada' }}</td><td>{% if b['active'] %}<form method="post" action="{{ url_for('cancel_block',identificador=b['id']) }}"><input type="hidden" name="_csrf" value="{{ csrf }}"><button class="btn btn-quiet" type="submit">Cancelar ausencia</button></form>{% endif %}</td></tr>{% else %}<tr><td colspan="5" class="empty">No hay ausencias registradas.</td></tr>{% endfor %}</tbody></table></div></section>{% endblock %}
